@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 
-set -eo
+set -e
 
-root=$(git rev-parse --show-toplevel)
+root=$(git rev-parse --show-toplevel || pwd)
 session=$(echo "$root" | sed 's|^/||; s|/|-|g')
 
 if kak -l 2>/dev/null | grep -qx "$session"; then
